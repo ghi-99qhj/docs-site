@@ -1,0 +1,15 @@
+# デモ用。手で起動しない限り動きません。
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: ghcr.io/ghi-99qhj/docs-build@sha256:0000000000000000000000000000000000000000000000000000000000000000
+      credentials:
+        username: builder
+        password: ${{ vars.REGISTRY_PASSWORD }}
+    steps:
+      - run: make
